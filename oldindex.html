@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chrismas treeeee!!!</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <h1>send me messages please!!</h1>
+    <p id="count">0 messages!</p>
+    <div id="tree">
+        <img id="treeimg" src="tree.gif">
+    </div>
+    <button id="hangbutton">give a gift!!</button>
+    <button id="cancelbutton" class="outline" hidden>cancel.... :-(</button>
+    
+    <p id="hint" hidden>tap the tree where you want your gift!!</p>
+
+    <dialog id="writeBox">
+        <form id="form">
+            <h2>send me something 👀</h2>
+
+            <p>pick one!</p>
+            <div id="picker">
+                <label><input onclick="customCheck();" type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="first option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="gift2.png" ><img src="gift2.png" alt="second option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="gift3.png" ><img src="gift3.png" alt="third option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="custom" checked><img src="custom.png" alt="fourth option!"></label>
+            </div>
+
+
+            <input hidden width="300px" id="customInput" placeholder="image link here:" required type="text">
+            <br>
+            <label for="nameInput">your name is....</label>
+            <br>
+            <input id="nameInput" type="text" maxlength="30" required>
+            <br>
+            <label for="messageInput">whats your message!</label>
+            <br>
+            <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+            <br>
+            <label for="imageInput">image link! leave blank if none <br><span style="font-size:.5em">upload to <a target="blank" href="https://catbox.moe">catbox</a> if you want</span></label>
+            <br>
+            <textarea id="imageInput" rows="3"></textarea>
+
+            <p class="note">everyone can see your messages! please dont be mean....</p>
+
+            <button type="submit">hang gift!</button>
+            <button type="button" id="formCancel" class="outline">cancel.... :-(</button>
+        </form>
+    </dialog>
+
+    <dialog id="readBox">
+        <img id="readGift" alt="" width="80">
+        <p id="readMessage"></p>
+        <img id="readImg" width="200px">
+        <p id="readName" class="note"></p>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

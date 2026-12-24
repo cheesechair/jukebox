@@ -1,0 +1,10 @@
+img:hover {
+    transform:scale(1.5);
+}
+
+#shadow {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
+    width:100px;
+    height:100px;
+    border-radius: 50%;
+}
