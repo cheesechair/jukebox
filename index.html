@@ -7,17 +7,25 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <audio controls src="https://files.catbox.moe/dk7p8v.mp3"></audio>
-    <canvas id="canvas"></canvas>
-    <audio crossorigin="anonymous" style="position:fixed;top:0px;left:0px;" id="audio" src="https://files.catbox.moe/x5ban2.wav" controls></audio>
+    <div id="corner">
+        <div id="buttons">
+            <button id="play" onclick="togglePlay()">play</button>
+            <p id="current">current song: none :-(</p>
+        </div>
+    </div>
+    
+    <audio crossorigin="anonymous" style="position:fixed;top:0px;left:0px;" id="audio"></audio>
     <h1>send songs!!</h1>
     <p id="count">0 songs...</p>
-    <div id="placeArea">
-        <img id="cabin" src="cabin.gif">
-    </div>
     <button id="sendButton">send a song!</button>
     <button id="cancelButton" class="outline" hidden>cancel... :-(</button>
-    <!--<div id="shadow">-->
+    <div id="placeArea">
+        <img id="cabin" src="cabin.gif">
+        <canvas id="canvas"></canvas>
+    </div>
+    
+    
+    <!--<div id="shadow"></div>-->
     <p hidden id="hint">tap where you want your song!!</p>
 
     <dialog id="writeBox">
@@ -26,10 +34,10 @@
             <h3>upload your images/songs to <a href="https://catbox.moe">catbox.moe</a> or another file platform and paste the link to the file</h3>
             <p>pick one!</p>
             <div id="picker">
-                <label><input onclick="customCheck();" type="radio" name="gift" value="gift1.png" checked><img src="gift1.png" alt="first option!"></label>
-                <label><input onclick="customCheck();" type="radio" name="gift" value="gift2.png" ><img src="gift2.png" alt="second option!"></label>
-                <label><input onclick="customCheck();" type="radio" name="gift" value="gift3.png" ><img src="gift3.png" alt="third option!"></label>
-                <label><input onclick="customCheck();" type="radio" name="gift" value="custom" checked><img src="custom.png" alt="fourth option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="music note.gif" checked><img src="music note.gif" alt="first option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="gift.gif" ><img src="gift.gif" alt="second option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="candycane.gif" ><img src="candycane.gif" alt="third option!"></label>
+                <label><input onclick="customCheck();" type="radio" name="gift" value="custom"><img src="custom.png" alt="fourth option!"></label>
             </div>
 
 
@@ -37,15 +45,15 @@
             <br>
             <label for="nameInput">your name is.... (required)</label>
             <br>
-            <input id="nameInput" type="text" maxlength="30" required>
+            <input id="nameInput" type="text" maxlength="30" placeholder="name:" required>
             <br>
             <label for="messageInput">do you have a message (optional)</label>
             <br>
-            <textarea id="messageInput" maxlength="200" rows="4"></textarea>
+            <textarea id="messageInput" maxlength="200" placeholder="message here:" rows="4"></textarea>
             <br>
             <label for="imageInput">image link! (optional)</label>
             <br>
-            <textarea id="imageInput" rows="3"></textarea>
+            <textarea id="imageInput" placeholder="image link here:" rows="3"></textarea>
             <br>
             <label for="songLinkInput">song link! (required)</label>
             <br>
@@ -70,6 +78,7 @@
         <p id="readName" class="note"></p>
         <p id="songTitle"></p>
         <a href="#" id="songLink">song link</a>
+        <br>
         <button onclick="playSong()" id="playSong">play song!</button>
         <button id="closeButton" class="outline">close</button>
     </dialog>

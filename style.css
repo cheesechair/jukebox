@@ -15,6 +15,7 @@ body {
 * {
     font-family: augie;
     box-sizing: border-box;
+    color:white;
 }
 
 #shadow {
@@ -22,6 +23,8 @@ body {
     width:100px;
     height:100px;
     border-radius: 50%;
+    z-index: 5;
+    position: absolute;
 }
 
 #cabin {
@@ -43,6 +46,7 @@ body {
     position: absolute;
     height: 10%;
     transform: translate(-50%, -50%);
+    z-index:2;
 }
 
 .gift:hover {
@@ -54,5 +58,50 @@ body {
 }
 
 #canvas {
-    z-index:100;
+    position:fixed;
+    left:0;
+    bottom:0;
+}
+
+#sendButton {
+    z-index: 2;
+}
+
+#buttons {
+    display:flex;
+    gap:10px;
+    padding:10px
+}
+
+#corner {
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+#readImg {
+    border-width: 10px 10px 40px 10px;
+    border-color: white;
+    border-style:solid;
+    box-shadow: 0 10px 20px rgba(77, 0, 77, 0.6);
+}
+
+button {
+    border-radius: 0;
+    background-color:#890000;
+    border:5px solid #008900;
+    font-size:large;
+}
+
+#writeBox, #readBox {
+    background-color:#890000;
+    border:5px solid #008900;
+}
+
+#picker img {
+    height:64px;
+}
+
+input, textarea {
+    color:black;
 }

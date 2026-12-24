@@ -44,6 +44,8 @@ const picker = document.getElementById("picker");
 const custom = document.getElementById("customInput");
 const readTitle = document.getElementById("songTitle");
 const readLink = document.getElementById("songLink");
+const shadow = document.getElementById("shadow");
+const current = document.getElementById("current");
 
 let tapX = 0;
 let tapY = 0;
@@ -67,6 +69,11 @@ function showGift(gift) {
         readIcon.src = gift.picture;
         readMessage.textContent = gift.message;
         readName.textContent = "from " + gift.name;
+        if (gift.img === "") {
+            readImg.style.display = "none";
+        } else {
+            readImg.style.display = "inline";
+        }
         readImg.src = gift.img;
         readBox.showModal();
         readImg.style.transform = "rotate(" + (Math.floor(Math.random() * 11) * sign) + "deg)";
@@ -77,7 +84,7 @@ function showGift(gift) {
     placeArea.appendChild(image);
  
     giftCount = giftCount + 1;
-    count.textContent = "gifts: " + giftCount;
+    count.textContent = "songs: " + giftCount;
 }
 
 notebook.on("child_added", function (snapshot) {
@@ -166,12 +173,7 @@ const canvas = document.getElementById("canvas"); // the tag we draw our visuali
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 const playButton = document.getElementById("play");
 canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-
-function playSong() {
-    console.log("guh")
-    audio.src = songLinkInput.value.trim();
-};
+canvas.height = window.innerHeight / 2;
 
 let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
@@ -180,11 +182,20 @@ let startX;
 let startY;
 let isPlaying = false;
 
+function playSong() {
+    console.log("guh")
+    audio.src = readLink.href;
+    audio.play();
+    current.innerHTML = "current song: " + readTitle.innerHTML;
+    isPlaying = true;
+    playButton.innerHTML = "pause";
+};
+
 audio.onplay = () => { // upon playing the song
     console.log("play");
     if (!audioCtx) { // make sure everything is only initialized once
         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
-        
+
         const source = audioCtx.createMediaElementSource(audio); // audio source
         analyzer = audioCtx.createAnalyser();
 
@@ -212,10 +223,10 @@ function draw() { // define a function called 'draw'
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         
         
-        const height = data[i] / 300 * window.innerHeight;
+        const height = data[i] / 600 * window.innerHeight;
 
-        ctx.fillStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
-        ctx.strokeStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
+        ctx.fillStyle = `hsla(0, 50%, ${height / window.innerHeight * 100}%, .5)`;
+        ctx.strokeStyle = `hsla(120, 50%, ${height / window.innerHeight * 100}%, .5)`;
         ctx.beginPath();
         if (i != 0){
             ctx.moveTo(startX, startY);
@@ -229,7 +240,7 @@ function draw() { // define a function called 'draw'
         } else {
             ctx.lineTo(0, canvas.height)
         }
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 5;
         ctx.stroke();
         ctx.fill();
 
