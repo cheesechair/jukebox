@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>visualizer!</title>
+    <style>
+        @font-face {
+            font-family: augie;
+            src: url(augiepixel.ttf);
+        }
+
+        * {
+            font-family: augie;
+            font-size: 1.2em;
+        }
+
+        body {
+            margin:0;
+            height: 100vh;
+            font-family: augie;
+            background-color: black;
+        }
+
+        #buttons {
+            position:absolute;
+            top:0;
+            left:0;
+        }
+
+        #canvas {
+            width:100vw;
+            height:100vh;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        a {
+            color:white;
+        }
+
+        #custom, button {
+            border: 5px solid #ff1aff;
+            display: inline-block;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 20px;
+            background-color: #ffb3ff;
+        }
+    </style>
+</head>
+<body>
+    <p style="position: fixed;top:5px;right:5px;color:white">font by augie of <a href="https://jamegam.hackclub.com">jame gam!!</a></p>
+    <div id="buttons">
+        <input type="file" id="file" accept="audio/*">
+        <label for="file" id="custom">upload</label>
+        <audio controls src="song.mp3" id="audio"></audio>
+        <br>
+        <button id="play" onclick="togglePlay()">play</button>
+    </div>
+    
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const file = document.getElementById("file"); // file uploader
+        const audio = document.getElementById("audio"); // you play audio through this
+        const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
+        const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+        const playButton = document.getElementById("play");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        file.onchange = () => { // makes the function run whenever you upload a file
+            if (!file.files.length) return; // only run if a file was selected
+
+            audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+        };
+
+        let audioCtx; // lets us interact with the browser's audio
+        let analyzer; // the audio analyzer!
+        let data; // frequency data
+        let startX;
+        let startY;
+        let isPlaying = false;
+
+        audio.onplay = () => { // upon playing the song
+            if (!audioCtx) { // make sure everything is only initialized once
+                audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
+
+                const source = audioCtx.createMediaElementSource(audio); // audio source
+                analyzer = audioCtx.createAnalyser();
+
+                source.connect(analyzer); // connect analyzer to the audio 
+                analyzer.connect(audioCtx.destination); // send to your speakers
+
+                analyzer.fftSize = 512; // scary fast fourier transform, the math that lets this happen
+                fftSize: analyzer.smoothingTimeConstant = 0.9;
+                data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+                console.log(data);
+                draw();
+            }
+
+            audioCtx.resume();
+        };
+
+        function draw() { // define a function called 'draw'
+            analyzer.getByteFrequencyData(data);
+            console.log(analyzer.getByteFrequencyData(data));
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+
+            const barWidth = canvas.width / data.length; // define a bar width
+
+            for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+                
+                
+                const height = data[i] / 300 * window.innerHeight;
+
+                ctx.fillStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
+                ctx.strokeStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
+                ctx.beginPath();
+                if (i != 0){
+                    ctx.moveTo(startX, startY);
+                } else {
+                    ctx.moveTo(0, canvas.height - height);
+                }
+                ctx.lineTo(i * barWidth + barWidth / 2, canvas.height - height);
+                ctx.lineTo(i * barWidth + barWidth / 2, canvas.height);
+                if (i != 0){
+                    ctx.lineTo(startX, canvas.height)
+                } else {
+                    ctx.lineTo(0, canvas.height)
+                }
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fill();
+
+                
+
+                
+                /*
+                ctx.fillRect(
+                    i * barWidth,
+                    canvas.height - height,
+                    barWidth,
+                    height
+                ); // create one bar!
+                */
+                startX = i * barWidth + barWidth / 2;
+                startY = canvas.height - height;
+            }
+            requestAnimationFrame(draw);
+        };
+
+        function togglePlay(){
+            console.log(audio.duration);
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                playButton.innerHTML = "play";
+            } else {
+                audio.play();
+                isPlaying = true;
+                playButton.innerHTML = "pause";
+            };
+        };
+    </script>
+</body>
+</html>

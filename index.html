@@ -7,13 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <audio controls src="https://files.catbox.moe/dk7p8v.mp3"></audio>
+    <canvas id="canvas"></canvas>
+    <audio crossorigin="anonymous" style="position:fixed;top:0px;left:0px;" id="audio" src="https://files.catbox.moe/x5ban2.wav" controls></audio>
     <h1>send songs!!</h1>
     <p id="count">0 songs...</p>
-    <div id="placeArea"></div>
+    <div id="placeArea">
+        <img id="cabin" src="cabin.gif">
+    </div>
     <button id="sendButton">send a song!</button>
     <button id="cancelButton" class="outline" hidden>cancel... :-(</button>
     <!--<div id="shadow">-->
-    <p id="hint">tap where you want your song!!</p>
+    <p hidden id="hint">tap where you want your song!!</p>
 
     <dialog id="writeBox">
         <form id="form">
@@ -28,7 +33,7 @@
             </div>
 
 
-            <input hidden width="300px" id="customInput" placeholder="image link here:" required type="text">
+            <input hidden width="300px" id="customInput" placeholder="image link here:" type="text">
             <br>
             <label for="nameInput">your name is.... (required)</label>
             <br>
@@ -58,7 +63,7 @@
         </form>
     </dialog>
 
-    <dialog open id="readBox">
+    <dialog id="readBox">
         <img id="readIcon" alt="" width="80">
         <p id="readMessage"></p>
         <img id="readImg" width="200px">

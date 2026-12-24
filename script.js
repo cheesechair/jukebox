@@ -29,7 +29,7 @@ const writeBox = document.getElementById("writeBox");
 const form = document.getElementById("form");
 const nameInput = document.getElementById("nameInput");
 const messageInput = document.getElementById("messageInput");
-const imageInput = document.getElementById("messageInput");
+const imageInput = document.getElementById("imageInput");
 const songLinkInput = document.getElementById("songLinkInput");
 const sontTitleInput = document.getElementById("songTitleInput");
 const formCancel = document.getElementById("formCancel");
@@ -119,6 +119,16 @@ form.addEventListener("submit", function (event) {
     if (form.querySelector("input[name='gift']:checked").value === "custom"){
         picture = custom.value;
     };
+    console.log({
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        picture: picture,
+        img: imageInput.value.trim(),
+        songLink: songLinkInput.value.trim(),
+        songTitle: sontTitleInput.value.trim(),
+        x: tapX,
+        y: tapY
+    })
     notebook.push({
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
@@ -148,5 +158,107 @@ function customCheck() {
         custom.hidden = false;
     } else {
         custom.hidden = true;
+    };
+};
+
+const audio = document.getElementById("audio"); // you play audio through this
+const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
+const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
+const playButton = document.getElementById("play");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function playSong() {
+    console.log("guh")
+    audio.src = songLinkInput.value.trim();
+};
+
+let audioCtx; // lets us interact with the browser's audio
+let analyzer; // the audio analyzer!
+let data; // frequency data
+let startX;
+let startY;
+let isPlaying = false;
+
+audio.onplay = () => { // upon playing the song
+    console.log("play");
+    if (!audioCtx) { // make sure everything is only initialized once
+        audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
+        
+        const source = audioCtx.createMediaElementSource(audio); // audio source
+        analyzer = audioCtx.createAnalyser();
+
+        source.connect(analyzer); // connect analyzer to the audio 
+        analyzer.connect(audioCtx.destination); // send to your speakers
+
+        analyzer.fftSize = 512; // scary fast fourier transform, the math that lets this happen
+        fftSize: analyzer.smoothingTimeConstant = 0.9;
+        data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+        console.log(data);
+        draw();
+    }
+
+    audioCtx.resume();
+};
+
+function draw() { // define a function called 'draw'
+    analyzer.getByteFrequencyData(data);
+    console.log(analyzer.getByteFrequencyData(data));
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+
+    const barWidth = canvas.width / data.length; // define a bar width
+
+    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+        
+        
+        const height = data[i] / 300 * window.innerHeight;
+
+        ctx.fillStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
+        ctx.strokeStyle = `hsl(300, 100%, ${height / window.innerHeight * 100}%)`;
+        ctx.beginPath();
+        if (i != 0){
+            ctx.moveTo(startX, startY);
+        } else {
+            ctx.moveTo(0, canvas.height - height);
+        }
+        ctx.lineTo(i * barWidth + barWidth / 2, canvas.height - height);
+        ctx.lineTo(i * barWidth + barWidth / 2, canvas.height);
+        if (i != 0){
+            ctx.lineTo(startX, canvas.height)
+        } else {
+            ctx.lineTo(0, canvas.height)
+        }
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fill();
+
+        
+
+        
+        /*
+        ctx.fillRect(
+            i * barWidth,
+            canvas.height - height,
+            barWidth,
+            height
+        ); // create one bar!
+        */
+        startX = i * barWidth + barWidth / 2;
+        startY = canvas.height - height;
+    }
+    requestAnimationFrame(draw);
+};
+
+function togglePlay(){
+    console.log(audio.duration);
+    if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        playButton.innerHTML = "play";
+    } else {
+        audio.play();
+        isPlaying = true;
+        playButton.innerHTML = "pause";
     };
 };

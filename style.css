@@ -1,6 +1,58 @@
+@font-face {
+    font-family: augie;
+    src: url(augiepixel.ttf);
+}
+
+body {
+    image-rendering: pixelated;
+    color:white;
+    font-size:2em;
+    text-align: center;
+    background-color: black;
+    margin:0;
+}
+
+* {
+    font-family: augie;
+    box-sizing: border-box;
+}
+
 #shadow {
     box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
     width:100px;
     height:100px;
     border-radius: 50%;
+}
+
+#cabin {
+    width:80vw;
+    height:80vh;
+}
+
+#placeArea {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+
+#placeArea.placing {
+    outline: 3px dashed gold;
+}
+
+.gift {
+    position: absolute;
+    height: 10%;
+    transform: translate(-50%, -50%);
+}
+
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+#placeArea.placing .gift {
+    pointer-events: none;
+}
+
+#canvas {
+    z-index:100;
 }
