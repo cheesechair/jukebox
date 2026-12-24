@@ -6,4 +6,4 @@
 
 my project is a "jukebox" sort of. people can leave messages in a cabin with a custom icon, name, message, song title and song link. the songs people link can be played, and a christmas colored visualizer will show in the bottom left corner.
 
-try it out ![here!](https://cheesechair.github.io/jukebox/)
+try it out [here!](https://cheesechair.github.io/jukebox/)
