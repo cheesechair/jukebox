@@ -226,7 +226,7 @@ function draw() { // define a function called 'draw'
         const height = data[i] / 600 * window.innerHeight;
 
         ctx.fillStyle = `hsla(0, 50%, ${height / window.innerHeight * 100}%, .5)`;
-        ctx.strokeStyle = `hsl(120, 50%, ${height / window.innerHeight * 100}%)`;
+        ctx.strokeStyle = `hsla(120, 50%, ${height / window.innerHeight * 100}%, .5)`;
         ctx.beginPath();
         if (i != 0){
             ctx.moveTo(startX, startY);
