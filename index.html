@@ -8,14 +8,14 @@
 </head>
 <body>
     <h1>send songs!!</h1>
-    <p>0 songs...</p>
+    <p id="count">0 songs...</p>
     <div id="placeArea"></div>
     <button id="sendButton">send a song!</button>
     <button id="cancelButton" class="outline" hidden>cancel... :-(</button>
     <!--<div id="shadow">-->
     <p id="hint">tap where you want your song!!</p>
 
-    <dialog open id="writeBox">
+    <dialog id="writeBox">
         <form id="form">
             <h2>send a song!</h2>
             <h3>upload your images/songs to <a href="https://catbox.moe">catbox.moe</a> or another file platform and paste the link to the file</h3>
@@ -30,7 +30,7 @@
 
             <input hidden width="300px" id="customInput" placeholder="image link here:" required type="text">
             <br>
-            <label for="nameInput">your name is....</label>
+            <label for="nameInput">your name is.... (required)</label>
             <br>
             <input id="nameInput" type="text" maxlength="30" required>
             <br>
@@ -38,7 +38,7 @@
             <br>
             <textarea id="messageInput" maxlength="200" rows="4"></textarea>
             <br>
-            <label for="imageInput">image link! leave blank if none</label>
+            <label for="imageInput">image link! (optional)</label>
             <br>
             <textarea id="imageInput" rows="3"></textarea>
             <br>
@@ -46,16 +46,30 @@
             <br>
             <textarea id="songLinkInput" required placeholder="song link here..." rows="3"></textarea>
             <br>
-            <label for="songTitleInput">image link! leave blank if none</label>
+            <label for="songTitleInput">song title! (required)</label>
             <br>
-            <textarea id="songTitleInput" required placeholder="song title (required)" rows="3"></textarea>
+            <textarea id="songTitleInput" required placeholder="song title" rows="3"></textarea>
             <br>
 
             <p class="note">everyone can see your songs/messages! please dont be mean....</p>
 
-            <button type="submit">hang gift!</button>
+            <button type="submit">send song!</button>
             <button type="button" id="formCancel" class="outline">cancel.... :-(</button>
         </form>
     </dialog>
+
+    <dialog open id="readBox">
+        <img id="readIcon" alt="" width="80">
+        <p id="readMessage"></p>
+        <img id="readImg" width="200px">
+        <p id="readName" class="note"></p>
+        <p id="songTitle"></p>
+        <a href="#" id="songLink">song link</a>
+        <button onclick="playSong()" id="playSong">play song!</button>
+        <button id="closeButton" class="outline">close</button>
+    </dialog>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
